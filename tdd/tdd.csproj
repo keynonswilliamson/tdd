@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 
+    Note: Test packages (Moq, FluentAssertions, MSTest, xUnit) should NOT be in the main application project.
+    They should only be in the test projects (tdd.Tests.MSTest and tdd.Tests.xUnit).
+    Test frameworks have no business in the production application.
+    -->
+    
+    <!-- 
+    Exclude test project directories from being included in this project.
+    Without this, the SDK-style project will recursively include all .cs files,
+    including test project files which are nested in subdirectories.
+    -->
+    <Compile Remove="tdd.Tests.MSTest\**" />
+    <Compile Remove="tdd.Tests.xUnit\**" />
+    <Content Remove="tdd.Tests.MSTest\**" />
+    <Content Remove="tdd.Tests.xUnit\**" />
+    <EmbeddedResource Remove="tdd.Tests.MSTest\**" />
+    <EmbeddedResource Remove="tdd.Tests.xUnit\**" />
+    <None Remove="tdd.Tests.MSTest\**" />
+    <None Remove="tdd.Tests.xUnit\**" />
+  </ItemGroup>
+
+</Project>

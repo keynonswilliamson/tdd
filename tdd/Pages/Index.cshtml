@@ -1,0 +1,43 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Ordering System</h1>
+    <p class="lead">Manage customers, orders, and customer service records</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Customers</h5>
+                <p class="card-text">Manage customer information and profiles</p>
+                <a asp-page="/Customers/Index" class="btn btn-primary">View Customers</a>
+                <a asp-page="/Customers/Create" class="btn btn-success mt-2">Add New Customer</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Orders</h5>
+                <p class="card-text">Create and manage customer orders</p>
+                <a asp-page="/Orders/Index" class="btn btn-primary">View Orders</a>
+                <a asp-page="/Orders/Create" class="btn btn-success mt-2">Create New Order</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Customer Service</h5>
+                <p class="card-text">Track customer service interactions and support</p>
+                <a asp-page="/CustomerServiceRecords/Index" class="btn btn-primary">View Service Records</a>
+                <a asp-page="/CustomerServiceRecords/Create" class="btn btn-success mt-2">New Service Record</a>
+            </div>
+        </div>
+    </div>
+</div>

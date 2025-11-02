@@ -1,0 +1,147 @@
+@page
+@model tdd.Pages.Customers.DetailsModel
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<h1>Customer Details</h1>
+
+<div>
+    <h4>Customer Information</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Customer.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Customer.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Customer.FirstName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Customer.FirstName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Customer.LastName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Customer.LastName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Customer.Email)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Customer.Email)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Customer.PhoneNumber)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Customer.PhoneNumber)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Customer.Address)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Customer.Address)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Customer.CreatedAt)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Customer.CreatedAt)
+        </dd>
+    </dl>
+</div>
+
+<div class="mt-4">
+    <a asp-page="./Edit" asp-route-id="@Model.Customer.Id" class="btn btn-primary">Edit</a>
+    <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+</div>
+
+<!-- Customer Orders Section -->
+<div class="mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Customer Orders</h4>
+        <a asp-page="/Orders/Create" asp-route-customerId="@Model.Customer.Id" class="btn btn-success btn-sm">Create New Order</a>
+    </div>
+    <hr />
+    @if (Model.Orders.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Status</th>
+                    <th>Total Amount</th>
+                    <th>Order Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.Orders)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.Status</td>
+                        <td>@order.TotalAmount.ToString("C")</td>
+                        <td>@order.OrderDate.ToShortDateString()</td>
+                        <td>
+                            <a asp-page="/Orders/Details" asp-route-id="@order.Id" class="btn btn-sm btn-info">View</a>
+                            <a asp-page="/Orders/Edit" asp-route-id="@order.Id" class="btn btn-sm btn-warning">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">This customer has no orders yet.</p>
+    }
+</div>
+
+<!-- Customer Service Records Section -->
+<div class="mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Customer Service Records</h4>
+        <a asp-page="/CustomerServiceRecords/Create" asp-route-customerId="@Model.Customer.Id" class="btn btn-success btn-sm">Create New Service Record</a>
+    </div>
+    <hr />
+    @if (Model.ServiceRecords.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Record ID</th>
+                    <th>Type</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var record in Model.ServiceRecords)
+                {
+                    <tr>
+                        <td>@record.Id</td>
+                        <td>@record.RecordType</td>
+                        <td>@record.Subject</td>
+                        <td>@record.Status</td>
+                        <td>@record.CreatedAt.ToShortDateString()</td>
+                        <td>
+                            <a asp-page="/CustomerServiceRecords/Details" asp-route-id="@record.Id" class="btn btn-sm btn-info">View</a>
+                            <a asp-page="/CustomerServiceRecords/Edit" asp-route-id="@record.Id" class="btn btn-sm btn-warning">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">This customer has no service records yet.</p>
+    }
+</div>

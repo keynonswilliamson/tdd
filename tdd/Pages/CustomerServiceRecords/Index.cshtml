@@ -1,0 +1,73 @@
+@page
+@model tdd.Pages.CustomerServiceRecords.IndexModel
+@{
+    ViewData["Title"] = "Customer Service Records";
+}
+
+<h1>Customer Service Records</h1>
+
+<p>
+    <a asp-page="Create">Create New Record</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerServiceRecords[0].Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerServiceRecords[0].CustomerId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerServiceRecords[0].OrderId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerServiceRecords[0].RecordType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerServiceRecords[0].Subject)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerServiceRecords[0].Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerServiceRecords[0].CreatedAt)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.CustomerServiceRecords) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrderId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RecordType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Subject)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+

@@ -1,0 +1,118 @@
+@page
+@model tdd.Pages.Orders.DetailsModel
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h1>Order Details</h1>
+
+<div>
+    <h4>Order Information</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Order.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Order.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Order.CustomerId)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Customer != null)
+            {
+                <a asp-page="/Customers/Details" asp-route-id="@Model.Order.CustomerId">
+                    @Model.Customer.FullName (ID: @Model.Order.CustomerId)
+                </a>
+            }
+            else
+            {
+                @Html.DisplayFor(model => model.Order.CustomerId)
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Order.Status)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Order.Status)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Order.TotalAmount)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Order.TotalAmount)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Order.OrderDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Order.OrderDate)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Order.ShippingAddress)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Order.ShippingAddress)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Order.Notes)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Order.Notes)
+        </dd>
+    </dl>
+</div>
+
+<div class="mt-4">
+    <a asp-page="./Edit" asp-route-id="@Model.Order.Id" class="btn btn-primary">Edit</a>
+    <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+    @if (Model.Customer != null)
+    {
+        <a asp-page="/Customers/Details" asp-route-id="@Model.Order.CustomerId" class="btn btn-info">View Customer</a>
+    }
+</div>
+
+<!-- Related Service Records Section -->
+<div class="mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Related Service Records</h4>
+        <a asp-page="/CustomerServiceRecords/Create" asp-route-customerId="@Model.Order.CustomerId" asp-route-orderId="@Model.Order.Id" class="btn btn-success btn-sm">Create Service Record</a>
+    </div>
+    <hr />
+    @if (Model.ServiceRecords.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Record ID</th>
+                    <th>Type</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var record in Model.ServiceRecords)
+                {
+                    <tr>
+                        <td>@record.Id</td>
+                        <td>@record.RecordType</td>
+                        <td>@record.Subject</td>
+                        <td>@record.Status</td>
+                        <td>@record.CreatedAt.ToShortDateString()</td>
+                        <td>
+                            <a asp-page="/CustomerServiceRecords/Details" asp-route-id="@record.Id" class="btn btn-sm btn-info">View</a>
+                            <a asp-page="/CustomerServiceRecords/Edit" asp-route-id="@record.Id" class="btn btn-sm btn-warning">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">This order has no related service records yet.</p>
+    }
+</div>

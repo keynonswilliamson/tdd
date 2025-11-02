@@ -1,0 +1,46 @@
+@page
+@model tdd.Pages.CustomerServiceRecords.DeleteModel
+@{
+    ViewData["Title"] = "Delete Customer Service Record";
+}
+
+<h1>Delete Customer Service Record</h1>
+
+<h3>Are you sure you want to delete this record?</h3>
+<div>
+    <h4>Customer Service Record</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.CustomerServiceRecord.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CustomerServiceRecord.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.CustomerServiceRecord.CustomerId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CustomerServiceRecord.CustomerId)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.CustomerServiceRecord.Subject)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CustomerServiceRecord.Subject)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.CustomerServiceRecord.Status)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CustomerServiceRecord.Status)
+        </dd>
+    </dl>
+    
+    <form method="post">
+        <input type="hidden" asp-for="CustomerServiceRecord.Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-page="Index">Back to List</a>
+    </form>
+</div>
+

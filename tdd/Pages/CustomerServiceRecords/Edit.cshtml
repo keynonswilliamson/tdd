@@ -1,0 +1,65 @@
+@page
+@model tdd.Pages.CustomerServiceRecords.EditModel
+@{
+    ViewData["Title"] = "Edit Customer Service Record";
+}
+
+<h1>Edit Customer Service Record</h1>
+
+<h4>Customer Service Record</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="CustomerServiceRecord.Id" />
+            <div class="form-group">
+                <label asp-for="CustomerServiceRecord.CustomerId" class="control-label"></label>
+                <input asp-for="CustomerServiceRecord.CustomerId" class="form-control" />
+                <span asp-validation-for="CustomerServiceRecord.CustomerId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CustomerServiceRecord.OrderId" class="control-label"></label>
+                <input asp-for="CustomerServiceRecord.OrderId" class="form-control" />
+                <span asp-validation-for="CustomerServiceRecord.OrderId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CustomerServiceRecord.RecordType" class="control-label"></label>
+                <input asp-for="CustomerServiceRecord.RecordType" class="form-control" />
+                <span asp-validation-for="CustomerServiceRecord.RecordType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CustomerServiceRecord.Subject" class="control-label"></label>
+                <input asp-for="CustomerServiceRecord.Subject" class="form-control" />
+                <span asp-validation-for="CustomerServiceRecord.Subject" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CustomerServiceRecord.Description" class="control-label"></label>
+                <textarea asp-for="CustomerServiceRecord.Description" class="form-control"></textarea>
+                <span asp-validation-for="CustomerServiceRecord.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CustomerServiceRecord.Status" class="control-label"></label>
+                <input asp-for="CustomerServiceRecord.Status" class="form-control" />
+                <span asp-validation-for="CustomerServiceRecord.Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CustomerServiceRecord.Resolution" class="control-label"></label>
+                <textarea asp-for="CustomerServiceRecord.Resolution" class="form-control"></textarea>
+                <span asp-validation-for="CustomerServiceRecord.Resolution" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
